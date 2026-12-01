@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COLO Global · 눌러 보는 시나리오</title>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="hub">
+  <div class="lang" id="lang"></div>
+  <h1 id="h1">눌러 보는 시나리오</h1>
+  <div class="sub" id="sub">화면을 따라 누르면서 업무 순서를 익혀요. 막혔을 때는 「이럴 땐」을 보세요.</div>
+  <div class="tabsel"><button data-w="seller">화주용</button><button data-w="center">센터용</button></div>
+  <div id="list"></div>
+</div>
+<script>
+window.CATALOG = (c) => { window.__C = c; };
+window.I18N = (d) => { window.__D = d; };
+const hh = location.hash.slice(1).split('--');
+const LANG = ['ko', 'en', 'ja', 'es'].includes(hh[1]) ? hh[1] : 'ko';
+let TAB = hh[0] === 'seller' ? 'seller' : 'center';
+window.addEventListener('hashchange', () => location.reload());
+const load = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+(async () => {
+  await load('data/catalog.js');
+  if (LANG !== 'ko') { try { await load('i18n/' + LANG + '.js'); } catch (e) {} }
+  const D = window.__D || {}; const T = (s) => esc(D[s] != null ? D[s] : s);
+  document.documentElement.lang = LANG;
+  ['h1', 'sub'].forEach((id) => { const e = document.getElementById(id); e.innerHTML = T(e.textContent); });
+  document.querySelectorAll('.tabsel button').forEach((b) => { b.innerHTML = T(b.textContent); b.onclick = () => { TAB = b.dataset.w; draw(); }; });
+  document.getElementById('lang').innerHTML = [['ko', '한국어'], ['en', 'English'], ['ja', '日本語'], ['es', 'Español']].map(([k, n]) => `<a class="${k === LANG ? 'on' : ''}" href="#${TAB}--${k}">${n}</a>`).join('');
+  const READY = window.__READY || null;
+  const C = window.__C;
+  function draw() {
+    document.querySelectorAll('.tabsel button').forEach((b) => b.classList.toggle('on', b.dataset.w === TAB));
+    const items = C.filter((x) => x.who === TAB); const flows = [...new Set(items.map((x) => x.flow))];
+    document.getElementById('list').innerHTML = flows.map((f) => { const bases = items.filter((x) => x.flow === f && !x.base);
+      return `<div class="flow"><h2>${T(f)}</h2>${bases.map((b) => `<a class="base${b.done ? '' : ' todo'}" href="play.html#${b.id}--${LANG}">▶ ${T(b.title)}<small>${T(b.path)}</small></a><div class="exs">${items.filter((x) => x.base === b.id).map((x) => `<a class="${x.done ? '' : 'todo'}" data-pre="${T('이럴 땐')}" href="play.html#${x.id}--${LANG}">${T(x.title)}</a>`).join('')}</div>`).join('')}</div>`; }).join('');
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COLO Global · 시나리오</title>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body style="padding:24px 12px">
+<div class="player" id="player">
+  <div class="p-head"><a id="back" href="index.html">‹ 목록</a><span class="ttl" id="ttl"></span><span class="path" id="path"></span></div>
+  <div class="stage"></div>
+  <div class="cap"><div class="stepno">1</div><div class="txt"><div class="t"></div><div class="d"></div></div><div class="ctrl"><button class="prev">이전</button><button class="next p">다음</button></div></div>
+  <div class="more"></div>
+  <div class="dots"></div>
+</div>
+<script>
+window.SCN = (s) => { window.__S = s; };
+window.I18N = (d) => { window.__D = d; };
+window.CATALOG = (c) => { window.__C = c; };
+const q = new URLSearchParams(location.search); const hh = location.hash.slice(1).split('--');
+const ID = (hh[0] || q.get('s') || 'C2').replace(/[^A-Za-z0-9-]/g, '');
+const LG = hh[1] || q.get('lang'); const LANG = ['ko', 'en', 'ja', 'es'].includes(LG) ? LG : 'ko';
+window.addEventListener('hashchange', () => location.reload());
+document.documentElement.lang = LANG;
+const load = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(src); document.head.appendChild(s); });
+(async () => {
+  await load('engine.js'); await load('data/catalog.js');
+  if (LANG !== 'ko') { try { await load('i18n/' + LANG + '.js'); } catch (e) {} }
+  const D = window.__D || {}; window.CGSScenario.setDict(D);
+  await load('data/lib.js'); await load('data/' + ID + '.js'); const T = (s) => (D[s] != null ? D[s] : s);
+  const C = window.__C || []; const me = C.find((x) => x.id === ID) || {};
+  document.title = 'COLO Global · ' + T(me.title || ID);
+  document.getElementById('ttl').textContent = T(me.title || '');
+  document.getElementById('path').innerHTML = me.path ? me.path.split(' > ').map((p) => '<b>' + p + '</b>').join(' &gt; ') : '';
+  document.getElementById('back').href = 'index.html#' + (me.who || 'center') + '--' + LANG;
+  document.getElementById('back').textContent = '‹ ' + T('목록');
+  document.querySelector('.prev').textContent = T('이전');
+  const more = C.filter((x) => x.base === ID).map((x) => ({ title: x.title, href: 'play.html#' + x.id + '--' + LANG }));
+  if (me.base) { const b = C.find((x) => x.id === me.base); if (b) more.unshift({ title: T(b.title) + ' (' + T('기본') + ')', href: 'play.html#' + b.id + '--' + LANG }); }
+  window.CGSScenario.play(window.__S, document.getElementById('player'), { dict: D, more });
+})().catch((e) => { document.querySelector('.stage').innerHTML = '<p style="padding:30px">시나리오를 불러오지 못했어요: ' + e + '</p>'; });
+</script>
+</body>
+</html>
