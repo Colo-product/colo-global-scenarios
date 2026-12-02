@@ -1,11 +1,11 @@
 /* C9-a 반품 존 스캔을 빠뜨렸을 때 — 가이드 8.1 기준 */
 (function () {
   const L = LIB.center, K = L.K, RTN = 'RTN26120201';
-  const rp = (title, desc, body) => L.proc('RETURN PROCESS', { title, desc, rows: [['RETURN NO.', RTN]], cs: false, timer: '00:00:10' }, body);
+  const rp = (title, desc, body) => L.proc('Return Processing', { title, desc, rows: [['RETURN NO.', RTN]], cs: false, timer: '00:00:10' }, body);
   SCN({
     screens: {
       l: L.list({ nav: 'Inbound', side: L.SIDE.ret, sideOn: 1, title: 'Return List', filters: [{ label: 'Received Date', value: '2026-12-02' }, { label: 'Status', value: '6 Status' }], cols: [{ h: 'Return No.' }, { h: 'Status' }, { h: 'Original Outbound No.' }], rows: [{ id: 'r1', cells: [RTN, H.badge('warn', 'Waiting Approval'), K.OTB] }], pops: [L.act([{ label: 'Create Return' }, { id: 'a_cont', label: 'Confirm Order Processing' }])] }),
-      s1: rp('Return No. Scan', 'Scan or enter the return number.', [{ type: 'scanbar', id: 's1_s', ph: 'RTN…', btn: 'CONFIRM' }]),
+      s1: rp('Return Order Label Scan', 'Scan or enter the return number.', [{ type: 'scanbar', id: 's1_s', ph: 'RTN…', btn: 'CONFIRM' }]),
       s2: rp('Return Zone Scan', 'Scan the return zone barcode.', [{ type: 'illus', text: 'RETURN ZONE ▦' }, { type: 'scanbar', id: 's2_s', ph: 'ZN-RETN-…', btn: 'CONFIRM' }]),
     },
     steps: [

@@ -614,5 +614,11 @@ I18N({
 "‹ 목록": "‹ 一覧",
 "시나리오를 불러오지 못했어요: ' + e + '": "シナリオを読み込めませんでした: ' + e + '",
 "이럴 땐": "こんなときは",
-"가이드로 돌아가기": "ガイドに戻る"
+"가이드로 돌아가기": "ガイドに戻る",
+"배송 프로필: Shipping Profile": "配送プロファイル: Shipping Profile",
+"Admin > Shipping Management에서 화주를 고르고 + ADD PROFILE을 눌러요. Create New Profile 창에서 Profile Name · Signature Option을 넣어 프로필을 만들어요.": "Admin > Shipping Management で荷主を選び、+ ADD PROFILE を押します。Create New Profile 画面で Profile Name・Signature Option を入力してプロファイルを作ります。",
+"프로필 행을 고르고 + ADD DETAIL SHIPPING을 눌러요. Create New Shipping 창에서 Shipping Carriers와 Shipping Service를 골라 SAVE를 눌러요. 한 프로필에 여러 개를 붙일 수 있어요. 계약된 택배사만 나와요.": "プロファイルの行を選び、+ ADD DETAIL SHIPPING を押します。Create New Shipping 画面で Shipping Carriers と Shipping Service を選び、SAVE を押します。1つのプロファイルに複数追加できます。契約済みの配送会社だけが表示されます。",
+"Action > Create new full-time employee를 눌러요. 화주가 로그인할 계정도 여기서 Department에 그 화주를 골라 따로 만들어요. 아르바이트는 Temp Staff(연락처 없음)에서 만들어요.": "Action > Create new full-time employee を押します。荷主がログインするアカウントも、ここで Department にその荷主を選んで別に作ります。アルバイトは Temp Staff(連絡先なし)で作ります。",
+"Cycle Count Details 창이 열려요. Actual Check Qty는 작업자가 센 수량, Actual Qty는 시스템 수량이에요. 맞는 행은 초록색이에요. 작업자는 시스템 수량을 보지 않고 센 거라(블라인드) 다른 행을 확인해요.": "Cycle Count Details 画面が開きます。Actual Check Qty は作業者が数えた数量、Actual Qty はシステム数量です。一致する行は緑色です。作業者はシステム数量を見ずに数えている(ブラインド)ので、異なる行を確認します。",
+"창 아래에 고른 작업의 Work No · Current Worker · SO No.가 보여요. 맨 위 Change Worker에서 새 작업자를 고르고 SAVE를 눌러요.": "画面の下に、選んだ作業の Work No・Current Worker・SO No. が表示されます。一番上の Change Worker で新しい作業者を選び、SAVE を押します。"
 });

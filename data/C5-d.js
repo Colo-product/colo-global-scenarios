@@ -3,8 +3,8 @@
   const L = LIB.center, K = L.K;
   SCN({
     screens: {
-      p2: L.pack('Packing Slip', 'Scan the packing slip barcode.', [{ type: 'illus', text: 'SLIP ▥' }, { type: 'scanbar', id: 'ps', ph: 'OUTBOUND NO. (OTB…)' }]),
-      p4: L.pack('Weight', 'Enter the weight.', [{ type: 'qtyrow', id: 'w', after: 'kg', go: 'SAVE' }]),
+      p2: L.pack('Packing Slip Barcode Scan', 'Scan Packing Slip Barcode.', [{ type: 'illus', text: 'SLIP ▥' }, { type: 'scanbar', id: 'ps', ph: 'OUTBOUND NO. (OTB…)' }]),
+      p4: L.pack('Weight Measurement', 'Weigh the product', [{ type: 'qtyrow', id: 'w', after: 'kg', go: 'SAVE' }]),
     },
     steps: [
       { screen: 'p2', t: '이 시나리오: 프린터 · 저울이 연결 안 됐을 때', d: '패킹 중 「Please check the printer connection」이나 「Try connecting to an external device」가 떠도 작업은 이어서 할 수 있어요.', alert: { tone: 'err', title: 'Error!', text: 'Please check the printer connection' } },

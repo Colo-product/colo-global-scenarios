@@ -3,7 +3,7 @@
   const L = LIB.center, K = L.K;
   const bp = { id: 'bp', title: 'Batch Packing', w: 1000, y: 40, blocks: [
     { type: 'buttons', align: 'left', items: [{ id: 'bp_sel', label: 'SELECTED OUTBOUND ISSUANCE', kind: 'p' }] },
-    { type: 'table', id: 'bp_tbl', cols: [{ h: '', w: '36px' }, { h: 'Outbound No.' }, { h: 'Status' }, { h: '', w: '100px' }], rows: [{ cells: [H.chk(), 'OTB2612020001', H.badge('ok', 'Invoice complete'), 'PRINT'] }, { id: 'bp_r2', cells: [{ id: 'bp_c2', html: H.chk() }, 'OTB2612020002', { id: 'bp_s2', html: H.badge('', 'Before the request') }, { id: 'bp_i2', html: 'ISSUANCE' }] }] }], footer: [{ label: 'Close' }] };
+    { type: 'table', id: 'bp_tbl', cols: [{ h: '', w: '36px' }, { h: 'Outbound No.' }, { h: 'Label Status' }, { h: 'Packing Start / Reprint', w: '160px' }, { h: 'Label Issuance', w: '110px' }], rows: [{ cells: [H.chk(), 'OTB2612020001', H.badge('ok', 'Invoice complete'), 'PRINT', '-'] }, { id: 'bp_r2', cells: [{ id: 'bp_c2', html: H.chk() }, 'OTB2612020002', { id: 'bp_s2', html: H.badge('', 'Before the request') }, '-', { id: 'bp_i2', html: 'ISSUANCE' }] }] }], footer: [{ label: 'Close' }] };
   SCN({
     screens: { pc: L.list({ nav: 'Outbound', side: L.SIDE.out, sideOn: 2, title: 'Batch Order List', filters: [{ label: 'Client', value: K.CL }], cols: [{ h: 'Batch Seq' }, { h: 'Status' }, { h: 'Order Count' }], rows: [{ cells: ['3080', H.badge('info', 'Picking'), '6'] }], modals: [bp] }) },
     steps: [

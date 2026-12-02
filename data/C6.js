@@ -5,11 +5,12 @@
   const row = (st, on) => L.chkRow('b1', ['2026-12-02', K.CL, { id: 'b1_st', html: st }, '3080', { id: 'b1_cnt', html: '6' }, K.SKU + ' × 1', '6', 'worker01'], on);
   const mk = { id: 'mk', title: 'Create Batch', w: 460, y: 150, blocks: [{ type: 'form', cols: 1, fields: [{ id: 'mk_to', label: 'To Date', value: '2026-12-02 14:00' }, { id: 'mk_cl', label: 'Select Client', ph: 'Client' }] }], footer: [{ id: 'mk_ok', label: 'Create Batch', kind: 'p' }] };
   const bp = { id: 'bp', title: 'Batch Packing', w: 1000, y: 40, blocks: [
+    { type: 'kv', items: [['Batch Seq', '3080'], ['Product Composition', 'Single SKU']] },
     { type: 'kv', id: 'bp_box', hi: true, items: [['Box', 'Box S'], ['Size', '25 × 20 × 5'], ['Weight', '0.4 kg']] },
     { type: 'buttons', align: 'left', items: [{ id: 'bp_all', label: 'ALL SHIPPING LABEL ISSUANCE', kind: 'p' }] },
-    { type: 'table', id: 'bp_tbl', cols: [{ h: 'Outbound No.' }, { h: 'Recipient Name' }, { h: 'Status' }, { h: '', w: '100px' }], rows: [1, 2, 3].map((n) => ({ id: 'bp_r' + n, cells: ['OTB261202000' + n, 'Customer ' + n, { id: 'bp_s' + n, html: H.badge('', 'Before the request') }, H.badge('', 'ISSUANCE')] })) }],
+    { type: 'table', id: 'bp_tbl', cols: [{ h: 'Outbound No.' }, { h: 'SO No.' }, { h: 'Recipient Name' }, { h: 'Label Status' }, { h: 'Tracking No.' }, { h: 'Label Issuance', w: '110px' }], rows: [1, 2, 3].map((n) => ({ id: 'bp_r' + n, cells: ['OTB261202000' + n, 'SO-000' + n, 'Customer ' + n, { id: 'bp_s' + n, html: H.badge('', 'Before the request') }, '-', H.badge('', 'ISSUANCE')] })) }],
     footer: [{ label: 'Close' }] };
-  const bc = { id: 'bc', title: 'Batch Complete', w: 480, y: 160, blocks: [{ type: 'form', cols: 1, fields: [{ label: 'Job application time', value: '35' }, { id: 'bc_w', label: 'Search for workers', ph: 'Worker' }] }], footer: [{ id: 'bc_ok', label: 'Batch Complete', kind: 'p' }] };
+  const bc = { id: 'bc', title: 'Batch Complete', w: 600, y: 120, blocks: [{ type: 'kv', items: [['Batch Seq', '3080']] }, { type: 'form', cols: 1, fields: [{ label: 'Job application time (min)', value: '35' }, { id: 'bc_w', label: 'Search for workers', ph: 'Worker' }] }, { type: 'table', cols: [{ h: 'User ID' }, { h: 'First Name' }, { h: 'Last Name' }, { h: 'Delete', w: '60px' }], rows: [{ cells: ['worker01', 'Alex', 'Kim', 'ⓧ'] }] }], footer: [{ id: 'bc_ok', label: 'Batch Complete', kind: 'p' }] };
   SCN({
     screens: {
       pc: L.list({ nav: 'Outbound', side: L.SIDE.out, sideOn: 2, title: 'Batch Order List', filters: [{ label: 'Date Requested', value: '2026-12-02' }, { label: 'Client', value: K.CL }, { label: 'Status' }], cols, rows: [],

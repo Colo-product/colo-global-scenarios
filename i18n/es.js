@@ -614,5 +614,11 @@ I18N({
 "‹ 목록": "‹ Lista",
 "시나리오를 불러오지 못했어요: ' + e + '": "No se pudo cargar el escenario: ' + e + '",
 "이럴 땐": "Si pasa esto",
-"가이드로 돌아가기": "Volver a la guía"
+"가이드로 돌아가기": "Volver a la guía",
+"배송 프로필: Shipping Profile": "Perfil de envío: Shipping Profile",
+"Admin > Shipping Management에서 화주를 고르고 + ADD PROFILE을 눌러요. Create New Profile 창에서 Profile Name · Signature Option을 넣어 프로필을 만들어요.": "En Admin > Shipping Management, elija el vendedor y pulse + ADD PROFILE. En la ventana Create New Profile, introduzca Profile Name y Signature Option para crear el perfil.",
+"프로필 행을 고르고 + ADD DETAIL SHIPPING을 눌러요. Create New Shipping 창에서 Shipping Carriers와 Shipping Service를 골라 SAVE를 눌러요. 한 프로필에 여러 개를 붙일 수 있어요. 계약된 택배사만 나와요.": "Seleccione la fila del perfil y pulse + ADD DETAIL SHIPPING. En la ventana Create New Shipping, elija Shipping Carriers y Shipping Service y pulse SAVE. Puede añadir varios a un perfil. Solo aparecen los transportistas contratados.",
+"Action > Create new full-time employee를 눌러요. 화주가 로그인할 계정도 여기서 Department에 그 화주를 골라 따로 만들어요. 아르바이트는 Temp Staff(연락처 없음)에서 만들어요.": "Pulse Action > Create new full-time employee. Las cuentas de acceso de los vendedores también se crean aquí, por separado, eligiendo ese vendedor en Department. El personal temporal se crea en Temp Staff (sin datos de contacto).",
+"Cycle Count Details 창이 열려요. Actual Check Qty는 작업자가 센 수량, Actual Qty는 시스템 수량이에요. 맞는 행은 초록색이에요. 작업자는 시스템 수량을 보지 않고 센 거라(블라인드) 다른 행을 확인해요.": "Se abre la ventana Cycle Count Details. Actual Check Qty es lo que contó el operario; Actual Qty es la cantidad del sistema. Las filas que coinciden aparecen en verde. El operario contó sin ver la cantidad del sistema (conteo ciego), así que revise las filas que difieren.",
+"창 아래에 고른 작업의 Work No · Current Worker · SO No.가 보여요. 맨 위 Change Worker에서 새 작업자를 고르고 SAVE를 눌러요.": "En la parte inferior de la ventana aparecen Work No, Current Worker y SO No. del trabajo seleccionado. Elija el nuevo operario en Change Worker, arriba, y pulse SAVE."
 });

@@ -2,9 +2,9 @@
 (function () {
   const L = LIB.center, K = L.K;
   const bp = { id: 'bp', title: 'Batch Packing', w: 1000, y: 40, blocks: [
-    { type: 'search', id: 'bp_f', sel: 'Outbound No.', ph: 'OTB2612020001' },
+    { type: 'search', id: 'bp_f', sel: 'Search Outbound No.', ph: 'OTB2612020001' },
     { type: 'buttons', align: 'left', items: [{ id: 'bp_all', label: 'ALL SHIPPING LABEL ISSUANCE', kind: 'p' }] },
-    { type: 'table', cols: [{ h: 'Outbound No.' }, { h: 'Status' }], rows: [{ cells: ['OTB2612020001', H.badge('', 'Before the request')] }] }], footer: [{ label: 'Close' }] };
+    { type: 'table', cols: [{ h: 'Outbound No.' }, { h: 'Label Status' }], rows: [{ cells: ['OTB2612020001', H.badge('', 'Before the request')] }] }], footer: [{ label: 'Close' }] };
   SCN({
     screens: { pc: L.list({ nav: 'Outbound', side: L.SIDE.out, sideOn: 2, title: 'Batch Order List', filters: [{ label: 'Client', value: K.CL }], cols: [{ h: 'Batch Seq' }, { h: 'Status' }, { h: 'Order Count' }], rows: [{ cells: ['3080', H.badge('info', 'Picking'), '6'] }], modals: [bp] }) },
     steps: [

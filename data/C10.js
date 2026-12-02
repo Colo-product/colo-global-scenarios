@@ -5,7 +5,7 @@
     [{ type: 'infos', id: 'ex_i', rows: [['Item', K.SKU + ' · 1'], ['Recipient', 'Demo Customer'], ['Address', '100 Demo St, Los Angeles, CA 90001']] }, { type: 'scanbar', id: 'ex_s', ph: 'TRACKING NO. SCAN' }, { type: 'wide', id: 'ex_ok', label: 'Work Completed', kind: 'p' }]);
   SCN({
     screens: {
-      p: L.pack('Product Scan', 'Scan each item.', [{ type: 'skuhead', sku: K.SKU, name: K.NAME }, { type: 'buttons', align: 'left', items: [{ id: 'p_err', label: 'PRODUCT INFO ERROR' }, { label: 'BOX ERROR' }, { label: 'PACKING EXCEPTION' }] }, { type: 'qtyrow', id: 'p_q', go: 'ENTER COMPLETED' }]),
+      p: L.pack('Quantity Product Scan/Enter', 'Enter packing qty for each product.', [{ type: 'skuhead', sku: K.SKU, name: K.NAME }, { type: 'buttons', align: 'left', items: [{ id: 'p_err', label: 'PRODUCT INFO ERROR' }, { label: 'BOX ERROR' }, { label: 'PACKING EXCEPTION' }] }, { type: 'qtyrow', id: 'p_q', go: 'ENTER COMPLETED' }]),
       ts: L.list({ nav: 'Admin', side: L.SIDE.ts, sideOn: 2, tab: 'Packing Troubleshooting', title: 'Packing Trouble Shooting list', filters: [{ label: 'Created Date', value: '2026-12-02' }, { label: 'Client Name', value: K.CL }], cols: [{ h: 'Created Date', w: '120px' }, { h: 'Exception work No.', w: '150px' }, { h: 'SO No.', w: '90px' }, { h: 'Client Name' }, { h: 'Worker', w: '90px' }, { h: 'Status', w: '170px' }, { h: 'Exception Outbound No.', w: '170px' }], rows: [{ id: 't1', cells: ['2026-12-02', 'EXC2612020001', 'SO-0001', K.CL, 'worker01', H.badge('warn', 'Exception in Packing'), K.OTB] }], pops: [L.act([{ id: 'a_ex', label: 'Exception work control' }])] }),
       ex,
     },

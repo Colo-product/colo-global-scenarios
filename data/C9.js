@@ -3,12 +3,12 @@
   const L = LIB.center, K = L.K, RTN = 'RTN26120201';
   const cols = [{ h: 'Return No.', w: '130px' }, { h: 'Damages Y/N', w: '100px' }, { h: 'Client Name', w: '120px' }, { h: 'Status', w: '180px' }, { h: 'Original Outbound No.', w: '170px' }, { h: 'Recipient Name' }];
   const lst = (st, tone) => L.list({ nav: 'Inbound', side: L.SIDE.ret, sideOn: 1, title: 'Return List', filters: [{ label: 'Received Date', value: '2026-12-02' }, { label: 'Status', value: '6 Status' }], cols, rows: [{ id: 'r1', cells: [RTN, 'N', K.CL, { id: 'r1_st', html: H.badge(tone, st) }, K.OTB, 'Demo Customer'] }], pops: [L.act([{ id: 'a_new', label: 'Create Return' }, { id: 'a_cont', label: 'Confirm Order Processing' }])] });
-  const rp = (title, desc, body) => L.proc('RETURN PROCESS', { title, desc, rows: [['RETURN NO.', RTN], ['OUTBOUND NO.', K.OTB]], cs: false, timer: '00:00:20' }, body);
+  const rp = (title, desc, body) => L.proc('Return Processing', { title, desc, rows: [['RETURN NO.', RTN], ['OUTBOUND NO.', K.OTB]], cs: false, timer: '00:00:20' }, body);
   SCN({
     screens: {
       l0: Object.assign(lst('Wait', ''), {}),
-      r1: rp('Shipping Label Scan', 'Scan the original shipping label or packing slip.', [{ type: 'illus', text: 'LABEL ▥' }, { type: 'scanbar', id: 'r1_s', ph: 'TRACKING NO. / PACKING SLIP', btn: 'CONFIRM' }, { type: 'buttons', items: [{ label: 'SKIP' }] }]),
-      r2: rp('Item Check', 'Scan the item, then enter normal and damaged qty.', [{ type: 'skuhead', sku: K.SKU, name: K.NAME }, { type: 'form', id: 'r2_f', cols: 2, fields: [{ label: 'Normal Qty', value: '1' }, { label: 'Damaged Qty', value: '0' }] }, { type: 'buttons', items: [{ id: 'r2_ok', label: 'SAVE', kind: 'p' }] }]),
+      r1: rp('Tracking Barcode or Packing Slip Scan', 'Scan the original shipping label or packing slip.', [{ type: 'illus', text: 'LABEL ▥' }, { type: 'scanbar', id: 'r1_s', ph: 'TRACKING NO. / PACKING SLIP', btn: 'CONFIRM' }, { type: 'buttons', items: [{ label: 'SKIP' }] }]),
+      r2: rp('Register return information.', 'Please register the product information to return.', [{ type: 'skuhead', sku: K.SKU, name: K.NAME }, { type: 'form', id: 'r2_f', cols: 2, fields: [{ label: 'Normal Qty', value: '1' }, { label: 'Damaged Qty', value: '0' }] }, { type: 'buttons', items: [{ id: 'r2_ok', label: 'SAVE', kind: 'p' }] }]),
       r3: rp('Confirmation', 'Choose whether the seller needs to confirm.', [{ type: 'choices', id: 'r3_c', items: [{ id: 'r3_req', label: 'CONFIRMATION REQUIRED' }, { label: 'NO CONFIRMATION' }] }]),
       r4: rp('Return Zone Scan', 'Scan the return zone barcode.', [{ type: 'illus', text: 'RETURN ZONE ▦' }, { type: 'scanbar', id: 'r4_s', ph: 'ZN-RETN-…', btn: 'CONFIRM' }]),
       l1: lst('Return Order Approved', 'ok'),
