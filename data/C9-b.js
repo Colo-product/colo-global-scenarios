@@ -20,12 +20,12 @@
       pc4: lst([row(H.badge('ok', 'DONE'), false, '2026-12-03 10:12')]),
     },
     steps: [
-      { screen: 'pc', t: '이 시나리오: 폐기 출고하기', d: '폐기 존(ZN-DISP-…)에 모인 재고를 실제로 내보내 재고에서 빼요. 일반 로케이션 재고는 먼저 재고 이동(Move for Disposal)으로 폐기 존에 옮겨요. 메뉴는 Outbound > Shipment Order > Order Disposal이에요.', hl: ['side_4'] },
-      { screen: 'pc', t: 'Action > Disposal Work Create', d: '화주 · 요청일(오늘 이후)을 고르고 Recipient Name을 넣어요. Shipping Method는 DISPOSAL로 고정이에요.', do: { show: ['act'] }, hl: ['act'], cur: 'a_new', click: true },
-      { screen: 'pc', t: '폐기할 재고를 골라 SAVE', d: '오른쪽 폐기 존 재고에서 행을 체크해 왼쪽으로 옮기고 Disposal Qty를 넣은 뒤 SAVE를 눌러요. WAIT 상태의 폐기 작업(DISP…)이 생겨요.', do: { show: ['mk'], sel: ['mk_p'], html: { mk_s: K.SKU, mk_l: 'ZN-DISP-1', mk_q: '<b>2</b>' } }, cam: { el: 'mk', pad: 20 }, hl: ['mk_p'], cur: 'mk_ok', click: true },
-      { screen: 'pc2', t: '작업자를 배정해요', d: '요청일을 내일로 넣었다면 Requested Date 끝 날짜를 늘려야 보여요. 작업을 체크하고 Action > Worker Assignment에서 작업자를 골라 SAVE를 눌러요. PICK 상태가 돼요.', do: { show: ['wk'], set: { wk_w: 'worker01' } }, cam: { el: 'wk', pad: 60 }, hl: ['wk'], cur: 'wk_ok', click: true },
-      { screen: 't1', t: '태블릿 Disposal Picking', d: 'PICKING > Disposal Picking에서 폐기 슬립(DISP…), 폐기 존, 상품을 스캔하고 「Please check qty.」에서 CONFIRM, 사진을 찍거나 SKIP한 뒤 COMPLETE를 눌러요. 상태가 PACK이 돼요.', do: { set: { t1_s: 'ZN-DISP-1' } }, hl: ['t1_s'], cur: 't1_ok', click: true },
-      { screen: 'pc3', t: 'PC에서 APPROVE', d: '태블릿에서 끝내도 아직 PACK이에요. 행을 두 번 눌러 Work Detail에서 APPROVE를 눌러요. SAVE는 내용만 저장해요.', do: { show: ['det'] }, cam: { el: 'det', pad: 60 }, hl: ['det_ok'], cur: 'det_ok', click: true },
+      { screen: 'pc', t: '', d: '폐기 존(ZN-DISP-…)에 모인 재고를 실제로 내보내 재고에서 빼요. 일반 로케이션 재고는 먼저 재고 이동(Move for Disposal)으로 폐기 존에 옮겨요.', hl: ['side_4'] },
+      { screen: 'pc', t: 'Action > Disposal Work Create', d: '화주, 요청일(오늘 이후)을 고르고 Recipient Name을 넣으세요. Shipping Method는 DISPOSAL로 고정이에요.', do: { show: ['act'] }, hl: ['act'], cur: 'a_new', click: true },
+      { screen: 'pc', t: '폐기할 재고를 골라 SAVE', d: '오른쪽 폐기 존 재고에서 행을 체크해 왼쪽으로 옮기고 Disposal Qty를 넣은 뒤 SAVE를 누르세요. WAIT 상태의 폐기 작업(DISP…)이 생겨요.', do: { show: ['mk'], sel: ['mk_p'], html: { mk_s: K.SKU, mk_l: 'ZN-DISP-1', mk_q: '<b>2</b>' } }, cam: { el: 'mk', pad: 20 }, hl: ['mk_p'], cur: 'mk_ok', click: true },
+      { screen: 'pc2', t: '작업자를 배정해요', d: '요청일을 내일로 넣었다면 Requested Date 끝 날짜를 늘려야 보여요. 작업을 체크하고 Action > Worker Assignment에서 작업자를 골라 SAVE를 누르세요. PICK 상태가 돼요.', do: { show: ['wk'], set: { wk_w: 'worker01' } }, cam: { el: 'wk', pad: 60 }, hl: ['wk'], cur: 'wk_ok', click: true },
+      { screen: 't1', t: '태블릿 Disposal Picking', d: 'PICKING > Disposal Picking에서 폐기 슬립(DISP…), 폐기 존, 상품을 스캔하고 「Please check qty.」에서 CONFIRM, 사진을 찍거나 SKIP한 뒤 COMPLETE를 누르세요. 상태가 PACK이 돼요.', do: { set: { t1_s: 'ZN-DISP-1' } }, hl: ['t1_s'], cur: 't1_ok', click: true },
+      { screen: 'pc3', t: 'PC에서 APPROVE', d: '태블릿에서 끝내도 아직 PACK이에요. 행을 두 번 눌러 Work Detail에서 APPROVE를 누르세요. SAVE는 내용만 저장하세요.', do: { show: ['det'] }, cam: { el: 'det', pad: 60 }, hl: ['det_ok'], cur: 'det_ok', click: true },
       { screen: 'pc4', t: 'DONE이면 끝', d: '상태가 DONE이 되고 재고에서 빠져요.', hl: ['r1_st'] },
     ],
   });

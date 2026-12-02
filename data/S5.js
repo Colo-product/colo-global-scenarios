@@ -14,10 +14,10 @@
   SCN({
     screens: { list: list('Waiting Approval', 'warn'), det, done: list('Return Order Approved', 'ok') },
     steps: [
-      { screen: 'list', t: '이 시나리오: 반품 승인하기', d: '센터가 화주 확인이 필요하다고 표시한 반품은 Waiting Approval로 와요. 승인해야 센터가 재입고나 폐기를 진행해요. 메뉴는 Inbound > Receipt/Return Order > Return Inquiry예요.', hl: ['side_1'] },
+      { screen: 'list', t: '', d: '센터가 화주 확인이 필요하다고 표시한 반품은 Waiting Approval로 와요. 승인해야 센터가 재입고나 폐기를 진행해요.', hl: ['side_1'] },
       { screen: 'list', t: 'Waiting Approval 행을 두 번 눌러요', d: 'Return Detail 화면이 열려요.', hl: ['rt_r1'], cur: 'rt_st', click: true },
-      { screen: 'det', t: '반품 내용을 확인해요', d: '반품 번호 · 원래 출고 번호 · 상태를 보고, 아래에서 반품 상품과 정상 · 파손 수량을 확인해요. 센터 의견은 Warehouse Comments에 보여요.', hl: ['rd_tbl', 'rd_items'] },
-      { screen: 'det', t: '의견을 남기고 Confirm', d: 'Seller Comments에 센터에 전할 말(예: 재입고해 주세요)을 적고 Confirm을 눌러요. 「The status cannot be changed」가 뜨면 센터가 반품 접수를 아직 마무리하지 않은 거예요. 센터에 처리를 요청한 뒤 다시 승인해요.', do: { set: { rd_ct: '재입고해 주세요' } }, hl: ['rd_cm'], cur: 'rd_ok', click: true },
+      { screen: 'det', t: '반품 내용을 확인해요', d: '반품 번호, 원래 출고 번호, 상태를 보고, 아래에서 반품 상품과 정상, 파손 수량을 확인하세요. 센터 의견은 Warehouse Comments에 보여요.', hl: ['rd_tbl', 'rd_items'] },
+      { screen: 'det', t: '의견을 남기고 Confirm', d: 'Seller Comments에 센터에 전할 말(예: 재입고해 주세요)을 적고 Confirm을 누르세요. 「The status cannot be changed」가 뜨면 센터가 반품 접수를 아직 마무리하지 않은 거예요. 센터에 처리를 요청한 뒤 다시 승인해요.', do: { set: { rd_ct: '재입고해 주세요' } }, hl: ['rd_cm'], cur: 'rd_ok', click: true },
       { screen: 'done', t: 'Return Order Approved로 바뀌어요', d: '이제 센터가 재입고(Restock Processing)나 폐기(Disposal Processing)를 진행하고, 끝나면 Complete가 돼요.', hl: ['rt_st'] },
     ],
   });

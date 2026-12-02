@@ -10,10 +10,10 @@
       ex,
     },
     steps: [
-      { screen: 'p', t: '이 시나리오: 패킹 예외 처리하기', d: '패킹 중 상품 정보 · 박스 문제로 멈춘 주문을 이어서 처리해요. 작업자는 PRODUCT INFO ERROR · BOX ERROR · PACKING EXCEPTION으로 예외를 올려요.', hl: ['p_err'], cur: 'p_err', click: true },
+      { screen: 'p', t: '', d: '패킹 중 상품 정보, 박스 문제로 멈춘 주문을 이어서 처리해요. 작업자는 PRODUCT INFO ERROR, BOX ERROR, PACKING EXCEPTION으로 예외를 올려요.', hl: ['p_err'], cur: 'p_err', click: true },
       { screen: 'ts', t: '예외 목록에서 확인해요', d: 'Admin > Troubleshooting > Packing Troubleshooting에 「Exception in Packing」으로 쌓여요.', hl: ['t1'] },
-      { screen: 'ts', t: 'Action > Exception work control', d: '처리할 주문을 열어요.', do: { show: ['act'] }, hl: ['act'], cur: 'a_ex', click: true },
-      { screen: 'ex', t: '확인 · 수정하고 송장을 스캔해요', d: '출고 번호를 스캔하고 상품과 주소를 확인해요(필요하면 수정). 송장을 스캔하고 Work Completed를 눌러요. 송장이 없는 주문은 「A system error has occurred」가 나요.', do: { set: { ex_s: K.TRK } }, hl: ['ex_i', 'ex_s_w'], cur: 'ex_ok', click: true },
+      { screen: 'ts', t: 'Action > Exception work control', d: '처리할 주문을 여세요.', do: { show: ['act'] }, hl: ['act'], cur: 'a_ex', click: true },
+      { screen: 'ex', t: '확인, 수정하고 송장을 스캔해요', d: '출고 번호를 스캔하고 상품과 주소를 확인해요(필요하면 수정). 송장을 스캔하고 Work Completed를 누르세요. 송장이 없는 주문은 「A system error has occurred」가 나요.', do: { set: { ex_s: K.TRK } }, hl: ['ex_i', 'ex_s_w'], cur: 'ex_ok', click: true },
       { screen: 'ex', t: '게일로드 스캔으로 출고 끝', d: '태블릿 Gaylord에서 송장 → 게일로드 존을 스캔하면 출고가 끝나요.', hl: ['ex_ok'] },
     ],
   });

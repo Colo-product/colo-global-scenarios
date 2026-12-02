@@ -9,7 +9,7 @@
   SCN({
     screens: { s: sc },
     steps: [
-      { screen: 's', t: '이 시나리오: 쇼핑몰 주문이 안 들어올 때', d: '쇼핑몰은 연결했는데 어떤 주문이 COLO Global에 안 보일 때 확인할 순서예요.', hl: ['cmp'] },
+      { screen: 's', t: '', d: '쇼핑몰은 연결했는데 어떤 주문이 COLO Global에 안 보이면 이 순서로 확인하세요.', hl: ['cmp'] },
       { screen: 's', t: 'SKU가 같아야 연결돼요', d: '쇼핑몰 상품의 SKU 칸과 COLO Global 상품의 SKU가 같아야 두 상품이 연결(매핑)돼요. 연결되지 않은 상품이 든 주문은 들어오지 않아요.', hl: ['cmp_bad', 'cmp_good'] },
       { screen: 's', t: '쇼핑몰 SKU를 맞춰요', d: '쇼핑몰 관리자에서 SKU를 COLO Global SKU와 같게 고쳐요.', do: { html: { cmp_bs: 'SOCK-GRY' } }, hl: ['cmp_bad'] },
       { screen: 's', t: '센터에 연결 확인을 요청해요', d: '쇼핑몰에서 SKU를 바꿨다면 센터에 알려 주세요. 연결 상태 확인과 연결 바꾸기는 센터가 해요.', do: { html: { cmp_bs: 'SOCK-GRY' } }, hl: ['cmp_w'] },

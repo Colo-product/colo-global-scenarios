@@ -11,10 +11,10 @@
   SCN({
     screens: { s: sc },
     steps: [
-      { screen: 's', t: '이 시나리오: B2B 출고 신청하기', d: '매장 · 거래처로 많은 수량을 보낼 때 써요. 메뉴는 Outbound > Shipment Request > Order Operations - B2B예요. 입력 순서는 B2C와 같아요.', hl: ['side_2'] },
-      { screen: 's', t: '배송 방법을 골라요', d: 'Shipping Method에서 Trucking/Pickup(트럭 · 직접 수령) 또는 Carrier(택배)를 골라요. Carrier를 고르면 전화번호와 주소가 필수예요.', do: { show: ['bb_pop'] }, hl: ['bb_m_f', 'bb_pop'], cur: 'bb_carr' },
-      { screen: 's', t: '상품과 LOT · 유통기한을 정해요', d: 'B2B는 보낼 재고의 Expiry Date · Lot을 골라 지정할 수 있어요. 재고가 모자라면 Lack Qty에 부족 수량이 보여요.', cam: { el: 'bb_cols', fit: 'width', pad: 20 }, hl: ['bb_exp', 'bb_lack'] },
-      { screen: 's', t: 'SAVE로 신청해요', d: '아래 Comment · Attached Files · OTB Ref도 필요하면 채우고 SAVE를 눌러요. 엑셀로 여러 건 올릴 때는 INSTRUCTIONS 칸에 TRCK 또는 CARR를 적어요.', hl: ['bb_save'], cur: 'bb_save', click: true },
+      { screen: 's', t: '', d: '매장, 거래처로 많은 수량을 보낼 때 써요. 입력 순서는 B2C와 같아요.', hl: ['side_2'] },
+      { screen: 's', t: '배송 방법을 골라요', d: 'Shipping Method에서 Trucking/Pickup(트럭, 직접 수령) 또는 Carrier(택배)를 고르세요. Carrier를 고르면 전화번호와 주소가 필수예요.', do: { show: ['bb_pop'] }, hl: ['bb_m_f', 'bb_pop'], cur: 'bb_carr' },
+      { screen: 's', t: '상품과 LOT, 유통기한을 정해요', d: 'B2B는 보낼 재고의 Expiry Date, Lot을 골라 지정할 수 있어요. 재고가 모자라면 Lack Qty에 부족 수량이 보여요.', cam: { el: 'bb_cols', fit: 'width', pad: 20 }, hl: ['bb_exp', 'bb_lack'] },
+      { screen: 's', t: 'SAVE로 신청해요', d: '아래 Comment, Attached Files, OTB Ref도 필요하면 채우고 SAVE를 누르세요. 엑셀로 여러 건 올릴 때는 INSTRUCTIONS 칸에 TRCK 또는 CARR를 적으세요.', hl: ['bb_save'], cur: 'bb_save', click: true },
     ],
   });
 })();

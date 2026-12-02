@@ -12,11 +12,11 @@
   SCN({
     screens: { a: sc([{ cells: ['No Data', '', ''] }]), b: sc([{ id: 'sh_r', cells: ['demo-store.myshopify.com', { id: 'sh_main', html: 'Y' }, '2026-12-01 10:20'] }]) },
     steps: [
-      { screen: 'a', t: '이 시나리오: 쇼핑몰 연결하기', d: 'Shopify · ShipStation · Pipe17 같은 쇼핑몰 · 주문 관리 서비스의 주문을 자동으로 받으려고 연결해요. 메뉴는 Integration > Integration Shops예요.', hl: ['nav_Integration'], cur: 'nav_Integration', click: true },
+      { screen: 'a', t: '', d: 'Shopify, ShipStation, Pipe17 같은 쇼핑몰, 주문 관리 서비스의 주문을 자동으로 받으려고 연결해요.', hl: ['nav_Integration'], cur: 'nav_Integration', click: true },
       { screen: 'a', t: '시작 전에 준비해요', d: '연결할 쇼핑몰의 관리자 계정과 API 키가 필요해요. Warehouse 값과 상점 이름은 센터에 미리 확인해 두세요.', hl: ['sh_logos'] },
       { screen: 'a', t: '쇼핑몰을 고르고 +ADD', d: '왼쪽에서 연결할 쇼핑몰을 고르면 가운데에 연결된 상점 목록이 나와요. +ADD를 누르면 오른쪽에 입력 칸이 열려요.', hl: ['sh_shopify', 'sh_add'], cur: 'sh_add', click: true },
-      { screen: 'a', t: '안내를 읽고 값을 넣어요', d: 'Instructions를 읽고 Parameters의 별(*) 칸(Account · Warehouse Id · Shop Name · API Key)을 채워요.', cam: { el: 'sh_form', pad: 20 }, hl: ['sh_ins', 'sh_par'] },
-      { screen: 'a', t: 'AUTHORIZE 후 SAVE', d: 'AUTHORIZE를 눌러 쇼핑몰 쪽에서 접근을 허용하고 SAVE를 눌러요. Pipe17 · ShipStation은 AUTHORIZE 대신 TEST로 연결을 확인해요.', cam: { el: 'sh_form', pad: 20 }, hl: ['sh_auth', 'sh_save'], cur: 'sh_save', click: true },
+      { screen: 'a', t: '안내를 읽고 값을 넣어요', d: 'Instructions를 읽고 Parameters의 별(*) 칸(Account, Warehouse Id, Shop Name, API Key)을 채우세요.', cam: { el: 'sh_form', pad: 20 }, hl: ['sh_ins', 'sh_par'] },
+      { screen: 'a', t: 'AUTHORIZE 후 SAVE', d: 'AUTHORIZE를 눌러 쇼핑몰 쪽에서 접근을 허용하고 SAVE를 누르세요. Pipe17, ShipStation은 AUTHORIZE 대신 TEST로 연결을 확인하세요.', cam: { el: 'sh_form', pad: 20 }, hl: ['sh_auth', 'sh_save'], cur: 'sh_save', click: true },
       { screen: 'b', t: '목록에 상점이 보이면 연결 끝', d: 'Main Shop이 Y인 상점이 대표 상점이에요. 상품과 주문은 정해진 주기에 맞춰 들어와요. 쇼핑몰 상품의 SKU를 COLO Global SKU와 같게 맞춰 두세요.', hl: ['sh_r'] },
     ],
   });

@@ -9,10 +9,10 @@
       rows: [L.chkRow('r1', [K.CL, H.badge('info', 'Assigned'), K.WRK, 'Cluster', '-', K.SO, { id: 'r1_w', html: 'worker01' }, '2', { id: 'r1_x', html: 'ⓧ' }], true)],
       pops: [L.act([{ id: 'a_cw', label: 'Change Worker' }])], modals: [chg, cxl] }) },
     steps: [
-      { screen: 'w', t: '이 시나리오: 작업자 바꾸기 · 작업 취소', d: '배정한 피킹 작업의 작업자를 바꾸거나 작업을 취소해요. 메뉴는 Outbound > Work Inquiry예요.', hl: ['side_0'] },
-      { screen: 'w', t: 'Action > Change Worker', d: 'Work No 등으로 작업을 찾아 체크하고 Action > Change Worker를 눌러요.', do: { show: ['act'] }, hl: ['r1', 'act'], cur: 'a_cw', click: true },
-      { screen: 'w', t: '새 작업자를 골라 SAVE', d: '창 아래에 고른 작업의 Work No · Current Worker · SO No.가 보여요. 맨 위 Change Worker에서 새 작업자를 고르고 SAVE를 눌러요.', do: { show: ['cw'], set: { cw_w: 'worker02' } }, cam: { el: 'cw', pad: 70 }, hl: ['cw_w'], cur: 'cw_ok', click: true },
-      { screen: 'w', t: '작업을 취소하려면 Cancel', d: '행 끝 Cancel 아이콘을 누르고 Confirm을 눌러요. 주문은 피킹 지시 전 상태로 돌아가요.', do: { hide: ['cw'], html: { r1_w: 'worker02' } }, hl: ['r1_x'], cur: 'r1_x', click: true },
+      { screen: 'w', t: '', d: '배정한 피킹 작업의 작업자를 바꾸거나 작업을 취소해요.', hl: ['side_0'] },
+      { screen: 'w', t: 'Action > Change Worker', d: 'Work No 등으로 작업을 찾아 체크하고 Action > Change Worker를 누르세요.', do: { show: ['act'] }, hl: ['r1', 'act'], cur: 'a_cw', click: true },
+      { screen: 'w', t: '새 작업자를 골라 SAVE', d: '창 아래에 고른 작업의 Work No, Current Worker, SO No.가 보여요. 맨 위 Change Worker에서 새 작업자를 고르고 SAVE를 누르세요.', do: { show: ['cw'], set: { cw_w: 'worker02' } }, cam: { el: 'cw', pad: 70 }, hl: ['cw_w'], cur: 'cw_ok', click: true },
+      { screen: 'w', t: '작업을 취소하려면 Cancel', d: '행 끝 Cancel 아이콘을 누르고 Confirm을 누르세요. 주문은 피킹 지시 전 상태로 돌아가요.', do: { hide: ['cw'], html: { r1_w: 'worker02' } }, hl: ['r1_x'], cur: 'r1_x', click: true },
     ],
   });
 })();

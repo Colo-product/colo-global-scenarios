@@ -11,12 +11,12 @@
       p: L.list({ nav: 'Admin', tab: 'Access Control', side: ['Giving Permission(Privilege)', 'Meta Information Control'], title: 'Giving Permission(Privilege)', cols: [{ h: 'Role' }, { h: 'Type' }, { h: 'Users', w: '90px' }, { h: '', w: '90px' }], rows: [{ id: 'p1', cells: ['WH Admin', 'Warehouse', '3', { id: 'p1_d', html: 'DETAIL' }] }, { cells: ['Full Timer', 'Warehouse', '8', 'DETAIL'] }, { cells: ['Seller', 'Client', '7', 'DETAIL'] }] }),
     },
     steps: [
-      { screen: 'c', t: '이 시나리오: 화주 · 작업자 계정 만들기', d: '새 화주와 계약하면 화주 회사를 만들고, 그 화주와 현장 작업자가 로그인할 계정을 만들어요. 메뉴는 Admin > Accounts예요.', hl: ['side_0', 'side_1', 'side_2'] },
+      { screen: 'c', t: '', d: '새 화주와 계약하면 화주 회사를 만들고, 그 화주와 현장 작업자가 로그인할 계정을 만들어요.', hl: ['side_0', 'side_1', 'side_2'] },
       { screen: 'c', t: 'Client: 화주 회사 만들기', d: 'Client 목록 위 Action을 누르면 New member company creation 창이 바로 열려요.', hl: ['tb_action'], cur: 'tb_action', click: true },
-      { screen: 'c', t: '필수 항목을 넣고 SAVE', d: 'Access Type(Seller) · Client Name · 연락처 · 주소 · 나라를 넣고 SAVE를 눌러요. 화주 택배사 계약은 COLO가 등록해요.', do: { show: ['cl'], set: { cl_n: K.CL } }, cam: { el: 'cl', pad: 30 }, hl: ['cl_f'], cur: 'cl_ok', click: true },
-      { screen: 'e', t: 'Regular Employee: 로그인 계정 만들기', d: 'Action > Create new full-time employee를 눌러요. 화주가 로그인할 계정도 여기서 Department에 그 화주를 골라 따로 만들어요. 아르바이트는 Temp Staff(연락처 없음)에서 만들어요.', hl: ['tb_action'], cur: 'tb_action', click: true },
-      { screen: 'e', t: 'Department를 먼저, 그다음 Role', d: 'Role은 Department를 먼저 골라야 나와요. 창고 소속이면 WH Admin · Full Timer · Part Timer 같은 창고 권한이 보여요. Language Used와 Date Format은 그 사용자의 화면에 적용돼요.', do: { show: ['em'], set: { em_d: 'Warehouse', em_r: 'Full Timer' } }, cam: { el: 'em', pad: 30 }, hl: ['em_d_f', 'em_r_f'], cur: 'em_ok', click: true },
-      { screen: 'p', t: '권한 조정은 Access Control', d: 'Admin > Access Control > Giving Permission(Privilege)에서 권한 행의 DETAIL로 사용자를 추가해요. 새 권한은 Privilege Create에서 메뉴 · 탭 · 기능별로 체크해 만들어요.', hl: ['p1'], cur: 'p1_d', click: true },
+      { screen: 'c', t: '필수 항목을 넣고 SAVE', d: 'Access Type(Seller), Client Name, 연락처, 주소, 나라를 넣고 SAVE를 누르세요. 화주 택배사 계약은 COLO가 등록해요.', do: { show: ['cl'], set: { cl_n: K.CL } }, cam: { el: 'cl', pad: 30 }, hl: ['cl_f'], cur: 'cl_ok', click: true },
+      { screen: 'e', t: 'Regular Employee: 로그인 계정 만들기', d: 'Action > Create new full-time employee를 누르세요. 화주가 로그인할 계정도 여기서 Department에 그 화주를 골라 따로 만들어요. 아르바이트는 Temp Staff(연락처 없음)에서 만들어요.', hl: ['tb_action'], cur: 'tb_action', click: true },
+      { screen: 'e', t: 'Department를 먼저, 그다음 Role', d: 'Role은 Department를 먼저 골라야 나와요. 창고 소속이면 WH Admin, Full Timer, Part Timer 같은 창고 권한이 보여요. Language Used와 Date Format은 그 사용자의 화면에 적용돼요.', do: { show: ['em'], set: { em_d: 'Warehouse', em_r: 'Full Timer' } }, cam: { el: 'em', pad: 30 }, hl: ['em_d_f', 'em_r_f'], cur: 'em_ok', click: true },
+      { screen: 'p', t: '권한 조정은 Access Control', d: 'Admin > Access Control > Giving Permission(Privilege)에서 권한 행의 DETAIL로 사용자를 추가해요. 새 권한은 Privilege Create에서 메뉴, 탭, 기능별로 체크해 만들어요.', hl: ['p1'], cur: 'p1_d', click: true },
     ],
   });
 })();
