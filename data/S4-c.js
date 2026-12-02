@@ -11,10 +11,10 @@
   SCN({
     screens: { list: L.outList({ modals: [m] }) },
     steps: [
-      { screen: 'list', t: '이 시나리오: 선불송장 올리기', d: '화주가 직접 발행한 송장 파일로 보내고 싶을 때 써요. 센터는 포장할 때 올린 송장을 출력해 붙여요. 메뉴는 Outbound > Shipment Order예요.', hl: ['ol_tb_addprepaidlabel'] },
+      { screen: 'list', t: '', d: '화주가 직접 발행한 송장 파일로 보내고 싶을 때 써요. 센터는 포장할 때 올린 송장을 출력해 붙여요.', hl: ['ol_tb_addprepaidlabel'] },
       { screen: 'list', t: '주문을 1건만 체크해요', d: '선불송장은 주문 1건씩 등록해요. 아무것도 안 고르거나 여러 건을 고르고 누르면 「Please select only one forwarding order to register your own invoice information.」가 떠요.', do: { html: { ol_c1: H.chk(true) } }, hl: ['ol_r1'], cur: 'ol_c1', click: true },
-      { screen: 'list', t: 'ADD PREPAID LABEL을 눌러요', d: '포장이 시작되기 전(Order Received · Picking) 주문에만 올릴 수 있어요.', hl: ['ol_tb_addprepaidlabel'], cur: 'ol_tb_addprepaidlabel', click: true },
-      { screen: 'list', t: '송장 파일과 정보를 넣고 SAVE', d: 'Prepaid Label에 송장 파일(png · pdf)을 올리고 Carrier Type(배송사)과 Tracking No.(송장번호)를 넣어요. Packing Material을 고르면 크기가 채워져요. 무게를 넣고 SAVE를 눌러요.', do: { show: ['pp'], html: { pp_file: 'label_1Z999.pdf' }, set: { pp_car: 'UPS', pp_trk: '1Z999AA10123456784', pp_mat: 'Box S', pp_size: '10 X 8 X 4', pp_wt: '12' } }, cam: { el: 'pp', pad: 20 }, hl: ['pp_file', 'pp_ship', 'pp_pkg'], cur: 'pp_save', click: true },
+      { screen: 'list', t: 'ADD PREPAID LABEL을 눌러요', d: '포장이 시작되기 전(Order Received, Picking) 주문에만 올릴 수 있어요.', hl: ['ol_tb_addprepaidlabel'], cur: 'ol_tb_addprepaidlabel', click: true },
+      { screen: 'list', t: '송장 파일과 정보를 넣고 SAVE', d: 'Prepaid Label에 송장 파일(png, pdf)을 올리고 Carrier Type(배송사)과 Tracking No.(송장번호)를 넣으세요. Packing Material을 고르면 크기가 채워져요. 무게를 넣고 SAVE를 누르세요.', do: { show: ['pp'], html: { pp_file: 'label_1Z999.pdf' }, set: { pp_car: 'UPS', pp_trk: '1Z999AA10123456784', pp_mat: 'Box S', pp_size: '10 X 8 X 4', pp_wt: '12' } }, cam: { el: 'pp', pad: 20 }, hl: ['pp_file', 'pp_ship', 'pp_pkg'], cur: 'pp_save', click: true },
     ],
   });
 })();

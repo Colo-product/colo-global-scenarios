@@ -10,10 +10,10 @@
   SCN({
     screens: { s: sc },
     steps: [
-      { screen: 's', t: '이 시나리오: 쇼핑몰 주문으로 출고 신청', d: '연동한 쇼핑몰 주문을 골라 출고를 신청해요. 연동 설정에 따라 자동으로 신청되기도 해요. 메뉴는 Outbound > Shipment Request > Linkage Request예요.', hl: ['side_0'] },
-      { screen: 's', t: '출고 종류와 쇼핑몰을 골라요', d: '일반 출고는 GENERAL PRODUCT, 대량 출고는 B2B를 골라요. 아래 줄에서 쇼핑몰(ALL · SHOPIFY · SHIPSTATION · AMAZON · EBAY · PIPE17)을 고르고 Search를 눌러요.', hl: ['lk_kind_tab0', 'lk_ch_tab1'], cur: 'lk_ch_tab1', click: true },
-      { screen: 's', t: '출고할 주문을 체크해요', d: '목록에서 보낼 주문을 체크해요. B2C 주문을 B2B로 보내려면 CHANGE TO B2B를 눌러요.', do: { html: { lk_c1: H.chk(true), lk_c2: H.chk(true) } }, hl: ['lk_r1', 'lk_r2'], cur: 'lk_c2', click: true },
-      { screen: 's', t: 'SAVE로 신청해요', d: 'SAVE를 누르면 출고가 신청돼요. 출고가 제한된 주문은 VIEW RESTRICTIONS에서 봐요.', do: { html: { lk_c1: H.chk(true), lk_c2: H.chk(true) } }, hl: ['lk_save', 'lk_vr'], cur: 'lk_save', click: true },
+      { screen: 's', t: '', d: '연동한 쇼핑몰 주문을 골라 출고를 신청해요. 연동 설정에 따라 자동으로 신청되기도 해요.', hl: ['side_0'] },
+      { screen: 's', t: '출고 종류와 쇼핑몰을 골라요', d: '일반 출고는 GENERAL PRODUCT, 대량 출고는 B2B를 고르세요. 아래 줄에서 쇼핑몰(ALL, SHOPIFY, SHIPSTATION, AMAZON, EBAY, PIPE17)을 고르고 Search를 누르세요.', hl: ['lk_kind_tab0', 'lk_ch_tab1'], cur: 'lk_ch_tab1', click: true },
+      { screen: 's', t: '출고할 주문을 체크해요', d: '목록에서 보낼 주문을 체크하세요. B2C 주문을 B2B로 보내려면 CHANGE TO B2B를 누르세요.', do: { html: { lk_c1: H.chk(true), lk_c2: H.chk(true) } }, hl: ['lk_r1', 'lk_r2'], cur: 'lk_c2', click: true },
+      { screen: 's', t: 'SAVE로 신청해요', d: 'SAVE를 누르면 출고가 신청돼요. 출고가 제한된 주문은 VIEW RESTRICTIONS에서 보세요.', do: { html: { lk_c1: H.chk(true), lk_c2: H.chk(true) } }, hl: ['lk_save', 'lk_vr'], cur: 'lk_save', click: true },
     ],
   });
 })();

@@ -12,10 +12,10 @@
   SCN({
     screens: { list: L.inList({ st: 'PROCESSING', tone: 'proc', round: 2, act: 6, diff: '-4', modals: [det] }) },
     steps: [
-      { screen: 'list', t: '이 시나리오: 나눠 도착한 입고 보기', d: '짐이 여러 번에 나눠 도착하면 센터가 회차(Round)별로 받아요. 어디까지 들어왔는지 Inbound > Receipt/Return Order에서 봐요.', hl: ['il_r1'] },
-      { screen: 'list', t: '받은 횟수와 수량을 봐요', d: 'Receiving Round는 센터가 지금까지 받은 횟수예요. Requested Qty(신청) · Actual Received Qty(실제 받은 수량) · QTY Difference(차이)를 같이 봐요.', hl: ['il_round', 'il_act', 'il_diff'] },
+      { screen: 'list', t: '', d: '짐이 여러 번에 나눠 도착하면 센터가 회차(Round)별로 받아요. 어디까지 들어왔는지 Inbound > Receipt/Return Order에서 보세요.', hl: ['il_r1'] },
+      { screen: 'list', t: '받은 횟수와 수량을 봐요', d: 'Receiving Round는 센터가 지금까지 받은 횟수예요. Requested Qty(신청), Actual Received Qty(실제 받은 수량), QTY Difference(차이)를 같이 보세요.', hl: ['il_round', 'il_act', 'il_diff'] },
       { screen: 'list', t: '행을 두 번 눌러 상세를 열어요', d: 'Inbound Detail 창이 열려요.', hl: ['il_r1'], cur: 'il_st', click: true },
-      { screen: 'list', t: 'INBOUND HISTORY에서 회차별 이력', d: 'Round List에 회차마다 받은 날짜 · 형태 · 수량이 한 줄씩 보여요. 아래 SKU 표에서 상품별 신청 · 받은 · 남은 수량(REMAINING QTY)을 봐요.', do: { show: ['det'] }, cam: { el: 'det', pad: 20 }, hl: ['det_round', 'det_sku'] },
+      { screen: 'list', t: 'INBOUND HISTORY에서 회차별 이력', d: 'Round List에 회차마다 받은 날짜, 형태, 수량이 한 줄씩 보여요. 아래 SKU 표에서 상품별 신청, 받은, 남은 수량(REMAINING QTY)을 보세요.', do: { show: ['det'] }, cam: { el: 'det', pad: 20 }, hl: ['det_round', 'det_sku'] },
     ],
   });
 })();

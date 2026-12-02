@@ -14,10 +14,10 @@
   SCN({
     screens: { list: L.prodList({ modals: [step1, step2] }), done: L.prodList({ tab: 1, rows: [{ id: 'bdl_r', cells: [H.badge('ok', 'Active'), 'SET-TEE-2P', 'Basic Tee 2-Pack', 'SET-TEE-2P', '0', '0', '1'] }] }) },
     steps: [
-      { screen: 'list', t: '이 시나리오: 번들(세트) 상품 만들기', d: '여러 상품을 묶어 하나로 파는 세트 상품을 만들어요. 주문이 들어오면 구성 상품이 각각 출고돼요. 대표 상품과 구성 상품은 먼저 등록해 둬야 해요.', hl: ['side_0'] },
+      { screen: 'list', t: '', d: '여러 상품을 묶어 하나로 파는 세트 상품을 만들어요. 주문이 들어오면 구성 상품이 각각 출고돼요. 대표 상품과 구성 상품은 먼저 등록해 둬야 해요.', hl: ['side_0'] },
       { screen: 'list', t: 'Bundle Product Create를 눌러요', d: 'Inventory > Product/Inventory Inquiry > Product Inquiry 위쪽에 있어요.', hl: ['pl_tb_bundleproductcreate'], cur: 'pl_tb_bundleproductcreate', click: true },
-      { screen: 'list', t: '대표 상품을 골라요', d: '세트 이름이 될 대표 상품 행을 눌러 고르고 Next를 눌러요. 상품이 많으면 위 검색 칸에서 찾아요.', do: { show: ['bd1'], sel: ['bd1_r'] }, cam: { el: 'bd1', pad: 20 }, hl: ['bd1_r'], cur: 'bd1_next', click: true },
-      { screen: 'list', t: '구성 상품과 수량을 넣어요', d: '오른쪽 Select Here에서 구성 상품 행을 누르면 왼쪽에 추가돼요. Qty에 번들 1개에 들어가는 수량을 넣고 SAVE를 눌러요.', do: { hide: ['bd1'], show: ['bd2'], set: { bd2_q1: '1', bd2_q2: '1' } }, cam: { el: 'bd2', pad: 20 }, hl: ['bd2_l'], cur: 'bd2_save', click: true },
+      { screen: 'list', t: '대표 상품을 골라요', d: '세트 이름이 될 대표 상품 행을 눌러 고르고 Next를 누르세요. 상품이 많으면 위 검색 칸에서 찾으세요.', do: { show: ['bd1'], sel: ['bd1_r'] }, cam: { el: 'bd1', pad: 20 }, hl: ['bd1_r'], cur: 'bd1_next', click: true },
+      { screen: 'list', t: '구성 상품과 수량을 넣어요', d: '오른쪽 Select Here에서 구성 상품 행을 누르면 왼쪽에 추가돼요. Qty에 번들 1개에 들어가는 수량을 넣고 SAVE를 누르세요.', do: { hide: ['bd1'], show: ['bd2'], set: { bd2_q1: '1', bd2_q2: '1' } }, cam: { el: 'bd2', pad: 20 }, hl: ['bd2_l'], cur: 'bd2_save', click: true },
       { screen: 'done', t: 'Bundle 탭에서 확인해요', d: '대표 상품은 General 목록에서 빠지고 Bundle 탭에 보여요. 번들 상품은 입고 신청할 수 없어요. 입고는 구성 상품으로 신청해요.', hl: ['pl_tb_tab1', 'bdl_r'] },
     ],
   });

@@ -163,13 +163,14 @@ body{margin:0;background:#eef1f7;font-family:var(--font);color:var(--ink)}
 .hub .tabsel{display:flex;gap:8px;margin-bottom:16px}
 .hub .tabsel button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 18px;font-weight:700;cursor:pointer;font-family:inherit}
 .hub .tabsel button.on{background:var(--menu);color:#fff;border-color:var(--menu)}
-.flow{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
-.flow h2{font-size:15px;margin:0 0 10px}
-.flow .base{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);padding:10px 12px;border:1px solid #c7d6fb;background:#f5f8ff;border-radius:10px;font-weight:700}
-.flow .base small{color:var(--grey);font-weight:400;margin-left:auto}
-.flow .exs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.flow .exs a{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none}
-.flow .exs a::before{content:attr(data-pre) " · ";color:var(--hl)}
+.flow{margin:0 0 26px;padding:0}
+.flow h2{font-size:13px;font-weight:700;color:var(--grey);margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.flow .base{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink);padding:9px 2px 4px;font-weight:700;font-size:15px}
+.flow .base:hover{color:var(--menu)}
+.flow .base small{color:var(--grey);font-weight:400;font-size:12px;margin-left:auto}
+.flow .exs{display:flex;flex-direction:column;gap:2px;margin:0 0 10px 2px;padding-left:12px;border-left:2px solid var(--line)}
+.flow .exs a{font-size:13px;padding:3px 0;color:#4b5563;text-decoration:none}
+.flow .exs a:hover{color:var(--menu);text-decoration:underline}
 .lang{float:right;font-size:12px}.lang a{color:var(--grey);margin-left:8px}.lang a.on{color:var(--menu);font-weight:700}
 .todo{opacity:.45;pointer-events:none}
 
@@ -263,3 +264,5 @@ body{margin:0;background:#eef1f7;font-family:var(--font);color:var(--ink)}
 .guide{display:inline-block;font-size:12px;font-weight:800;color:#fff!important;background:var(--menu);border-radius:6px;padding:6px 12px;text-decoration:none}
 .guide[hidden]{display:none}
 .hub .guide{margin-bottom:10px}
+
+.cap .t:empty{display:none}
