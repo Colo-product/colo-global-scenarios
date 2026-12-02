@@ -613,5 +613,6 @@ I18N({
 "COLO Global · 시나리오": "COLO Global · Escenarios",
 "‹ 목록": "‹ Lista",
 "시나리오를 불러오지 못했어요: ' + e + '": "No se pudo cargar el escenario: ' + e + '",
-"이럴 땐": "Si pasa esto"
+"이럴 땐": "Si pasa esto",
+"가이드로 돌아가기": "Volver a la guía"
 });

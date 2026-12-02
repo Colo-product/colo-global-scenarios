@@ -5,9 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>COLO Global · 눌러 보는 시나리오</title>
 <link rel="stylesheet" href="theme.css">
+<script>
+(function(){var r=document.referrer,ext=r&&r.indexOf(location.origin)!==0,d=null,ss;
+try{ss=sessionStorage;}catch(e){ss=null;}
+var st=history.state&&history.state.cgsD;
+if(st){d=st;}else if(ext){d=1;}else if(ss&&ss.getItem('cgsCur')){d=+ss.getItem('cgsCur')+1;}
+if(d){try{history.replaceState({cgsD:d},'');}catch(e){} if(ss)ss.setItem('cgsCur',d);}
+window.__GUIDE_BACK=d?function(){history.go(-d);}:null;})();
+</script>
+
 </head>
 <body>
 <div class="hub">
+  <a id="guide" class="guide" hidden>‹ 가이드로 돌아가기</a>
   <div class="lang" id="lang"></div>
   <h1 id="h1">눌러 보는 시나리오</h1>
   <div class="sub" id="sub">화면을 따라 누르면서 업무 순서를 익혀요. 막혔을 때는 「이럴 땐」을 보세요.</div>
@@ -28,6 +38,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   if (LANG !== 'ko') { try { await load('i18n/' + LANG + '.js'); } catch (e) {} }
   const D = window.__D || {}; const T = (s) => esc(D[s] != null ? D[s] : s);
   document.documentElement.lang = LANG;
+  if (window.__GUIDE_BACK) { const g = document.getElementById('guide'); g.href = '#'; g.onclick = (e) => { e.preventDefault(); window.__GUIDE_BACK(); }; g.textContent = '‹ ' + T('가이드로 돌아가기'); g.hidden = false; }
   ['h1', 'sub'].forEach((id) => { const e = document.getElementById(id); e.innerHTML = T(e.textContent); });
   document.querySelectorAll('.tabsel button').forEach((b) => { b.innerHTML = T(b.textContent); b.onclick = () => { TAB = b.dataset.w; draw(); }; });
   document.getElementById('lang').innerHTML = [['ko', '한국어'], ['en', 'English'], ['ja', '日本語'], ['es', 'Español']].map(([k, n]) => `<a class="${k === LANG ? 'on' : ''}" href="#${TAB}--${k}">${n}</a>`).join('');

@@ -613,5 +613,6 @@ I18N({
 "COLO Global · 시나리오": "COLO Global · Scenarios",
 "‹ 목록": "‹ List",
 "시나리오를 불러오지 못했어요: ' + e + '": "Couldn't load the scenario: ' + e + '",
-"이럴 땐": "If this happens"
+"이럴 땐": "If this happens",
+"가이드로 돌아가기": "Back to the guide"
 });

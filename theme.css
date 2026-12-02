@@ -259,3 +259,7 @@ body{margin:0;background:#eef1f7;font-family:var(--font);color:var(--ink)}
 .modal .card{margin:0;height:auto;padding:10px 12px}
 .modal .card.info{background:var(--menu);color:#dbe4ff;border-color:var(--menu)}
 .modal .card.info b{color:#fff}
+
+.guide{display:inline-block;font-size:12px;font-weight:800;color:#fff!important;background:var(--menu);border-radius:6px;padding:6px 12px;text-decoration:none}
+.guide[hidden]{display:none}
+.hub .guide{margin-bottom:10px}
